@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Car Detail - AutoBazaar</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo">🚗 AutoBazaar</a>
+      <div class="nav-links">
+        <a href="listing.html">Browse Cars</a>
+        <a href="post-ad.html" class="btn-post">Post an Ad</a>
+        <div class="auth-buttons" id="authButtons">
+          <a href="auth.html" class="btn-outline">Login</a>
+        </div>
+        <div class="user-menu hidden" id="userMenu">
+          <span id="userName"></span>
+          <div class="dropdown">
+            <a href="dashboard.html">My Dashboard</a>
+            <a href="#" id="logoutBtn">Logout</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="detail-page" id="detailPage">
+    <div class="loading-spinner"><i class="fas fa-spinner fa-spin"></i> Loading car details...</div>
+  </div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/detail.js"></script>
+</body>
+</html>

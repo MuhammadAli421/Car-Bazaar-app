@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Post an Ad - AutoBazaar</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo">🚗 AutoBazaar</a>
+      <div class="nav-links">
+        <a href="listing.html">Browse Cars</a>
+        <div class="auth-buttons" id="authButtons">
+          <a href="auth.html" class="btn-outline">Login</a>
+        </div>
+        <div class="user-menu hidden" id="userMenu">
+          <span id="userName"></span>
+          <div class="dropdown">
+            <a href="dashboard.html">My Dashboard</a>
+            <a href="#" id="logoutBtn">Logout</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="post-ad-page">
+    <div class="post-ad-container">
+      <h2><i class="fas fa-car"></i> Post Your Car Ad</h2>
+      <p class="subtitle">Fill in the details below to list your car</p>
+
+      <form id="postAdForm" enctype="multipart/form-data">
+        <div class="form-section">
+          <h3>Basic Information</h3>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Ad Title *</label>
+              <input type="text" name="title" placeholder="e.g. Toyota Corolla 2020 - Excellent Condition" required/>
+            </div>
+            <div class="form-group">
+              <label>Condition *</label>
+              <select name="condition" required>
+                <option value="used">Used</option>
+                <option value="new">New</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Make *</label>
+              <select name="make" required>
+                <option value="">Select Make</option>
+                <option>Toyota</option><option>Honda</option><option>Suzuki</option>
+                <option>Hyundai</option><option>KIA</option><option>BMW</option>
+                <option>Mercedes</option><option>Audi</option><option>Ford</option>
+                <option>Nissan</option><option>Mitsubishi</option><option>Daihatsu</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Model *</label>
+              <input type="text" name="model" placeholder="e.g. Corolla, Civic" required/>
+            </div>
+            <div class="form-group">
+              <label>Year *</label>
+              <input type="number" name="year" min="1990" max="2025" placeholder="2020" required/>
+            </div>
+            <div class="form-group">
+              <label>Body Type</label>
+              <select name="body_type">
+                <option value="">Select</option>
+                <option>Sedan</option><option>SUV</option><option>Hatchback</option>
+                <option>Pickup</option><option>Van</option><option>Coupe</option>
+                <option>Wagon</option><option>Minivan</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h3>Specifications</h3>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Price (PKR) *</label>
+              <input type="number" name="price" placeholder="2500000" required/>
+            </div>
+            <div class="form-group">
+              <label>Mileage (km)</label>
+              <input type="number" name="mileage" placeholder="50000"/>
+            </div>
+            <div class="form-group">
+              <label>Fuel Type</label>
+              <select name="fuel_type">
+                <option value="">Select</option>
+                <option>Petrol</option><option>Diesel</option>
+                <option>Hybrid</option><option>Electric</option><option>CNG</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Transmission</label>
+              <select name="transmission">
+                <option value="">Select</option>
+                <option>Automatic</option><option>Manual</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Color</label>
+              <input type="text" name="color" placeholder="e.g. White, Silver"/>
+            </div>
+            <div class="form-group">
+              <label>City *</label>
+              <select name="city" required>
+                <option value="">Select City</option>
+                <option>Karachi</option><option>Lahore</option><option>Islamabad</option>
+                <option>Rawalpindi</option><option>Faisalabad</option><option>Multan</option>
+                <option>Peshawar</option><option>Quetta</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h3>Description</h3>
+          <div class="form-group">
+            <textarea name="description" rows="5" placeholder="Describe your car's condition, features, history..."></textarea>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h3>Photos</h3>
+          <div class="upload-area" id="uploadArea">
+            <i class="fas fa-cloud-upload-alt"></i>
+            <p>Click or drag images here (max 10 photos, 5MB each)</p>
+            <input type="file" name="images" id="imageInput" multiple accept="image/*" style="display:none"/>
+          </div>
+          <div class="image-previews" id="imagePreviews"></div>
+        </div>
+
+        <div id="postAdError" class="error-msg hidden"></div>
+        <button type="submit" class="btn-primary btn-large">
+          <i class="fas fa-paper-plane"></i> Post Ad
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/post-ad.js"></script>
+</body>
+</html>

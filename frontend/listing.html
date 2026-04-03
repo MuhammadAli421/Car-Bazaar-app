@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Browse Cars - AutoBazaar</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo">🚗 AutoBazaar</a>
+      <div class="nav-links">
+        <a href="listing.html" class="active">Browse Cars</a>
+        <a href="post-ad.html" class="btn-post">Post an Ad</a>
+        <div class="auth-buttons" id="authButtons">
+          <a href="auth.html" class="btn-outline">Login</a>
+        </div>
+        <div class="user-menu hidden" id="userMenu">
+          <span id="userName"></span>
+          <div class="dropdown">
+            <a href="dashboard.html">My Dashboard</a>
+            <a href="#" id="logoutBtn">Logout</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="listing-page">
+    <!-- Filters Sidebar -->
+    <aside class="filters-sidebar">
+      <h3><i class="fas fa-filter"></i> Filters</h3>
+
+      <div class="filter-group">
+        <label>Make</label>
+        <select id="filterMake">
+          <option value="">All Makes</option>
+          <option>Toyota</option><option>Honda</option><option>Suzuki</option>
+          <option>Hyundai</option><option>KIA</option><option>BMW</option>
+          <option>Mercedes</option><option>Audi</option><option>Ford</option>
+          <option>Nissan</option><option>Mitsubishi</option><option>Daihatsu</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label>Model</label>
+        <input type="text" id="filterModel" placeholder="e.g. Corolla"/>
+      </div>
+
+      <div class="filter-group">
+        <label>Year Range</label>
+        <div class="range-inputs">
+          <input type="number" id="filterYearMin" placeholder="From" min="1990" max="2025"/>
+          <input type="number" id="filterYearMax" placeholder="To" min="1990" max="2025"/>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <label>Price Range (PKR)</label>
+        <div class="range-inputs">
+          <input type="number" id="filterPriceMin" placeholder="Min"/>
+          <input type="number" id="filterPriceMax" placeholder="Max"/>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <label>City</label>
+        <select id="filterCity">
+          <option value="">All Cities</option>
+          <option>Karachi</option><option>Lahore</option><option>Islamabad</option>
+          <option>Rawalpindi</option><option>Faisalabad</option><option>Multan</option>
+          <option>Peshawar</option><option>Quetta</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label>Fuel Type</label>
+        <select id="filterFuel">
+          <option value="">All</option>
+          <option value="Petrol">Petrol</option>
+          <option value="Diesel">Diesel</option>
+          <option value="Hybrid">Hybrid</option>
+          <option value="Electric">Electric</option>
+          <option value="CNG">CNG</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label>Transmission</label>
+        <select id="filterTransmission">
+          <option value="">All</option>
+          <option value="Automatic">Automatic</option>
+          <option value="Manual">Manual</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label>Condition</label>
+        <select id="filterCondition">
+          <option value="">All</option>
+          <option value="new">New</option>
+          <option value="used">Used</option>
+        </select>
+      </div>
+
+      <button class="btn-primary w-full" onclick="applyFilters()">Apply Filters</button>
+      <button class="btn-outline w-full mt-1" onclick="clearFilters()">Clear All</button>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="listing-main">
+      <div class="listing-header">
+        <div>
+          <h2 id="resultsTitle">All Cars</h2>
+          <span id="resultsCount" class="results-count"></span>
+        </div>
+        <div class="sort-bar">
+          <label>Sort by:</label>
+          <select id="sortSelect" onchange="applyFilters()">
+            <option value="newest">Newest First</option>
+            <option value="price_asc">Price: Low to High</option>
+            <option value="price_desc">Price: High to Low</option>
+            <option value="year_desc">Year: Newest</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="cars-grid" id="carsList">
+        <div class="loading-spinner"><i class="fas fa-spinner fa-spin"></i> Loading...</div>
+      </div>
+
+      <!-- Pagination -->
+      <div class="pagination" id="pagination"></div>
+    </main>
+  </div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/listing.js"></script>
+</body>
+</html>

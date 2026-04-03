@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Dashboard - AutoBazaar</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo">🚗 AutoBazaar</a>
+      <div class="nav-links">
+        <a href="listing.html">Browse Cars</a>
+        <a href="post-ad.html" class="btn-post">Post an Ad</a>
+        <div class="user-menu" id="userMenu">
+          <span id="userName"></span>
+          <div class="dropdown">
+            <a href="dashboard.html">My Dashboard</a>
+            <a href="#" id="logoutBtn">Logout</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="dashboard-page">
+    <div class="dashboard-sidebar">
+      <div class="user-profile-card" id="profileCard">
+        <div class="avatar"><i class="fas fa-user-circle"></i></div>
+        <h3 id="profileName">Loading...</h3>
+        <p id="profileEmail"></p>
+        <p id="profileCity"><i class="fas fa-map-marker-alt"></i> <span></span></p>
+      </div>
+      <nav class="dash-nav">
+        <a href="#" class="dash-link active" data-tab="listings" onclick="switchDashTab('listings', this)">
+          <i class="fas fa-car"></i> My Listings
+        </a>
+        <a href="#" class="dash-link" data-tab="favorites" onclick="switchDashTab('favorites', this)">
+          <i class="fas fa-heart"></i> Favorites
+        </a>
+      </nav>
+    </div>
+
+    <div class="dashboard-main">
+      <!-- My Listings Tab -->
+      <div id="tab-listings" class="dash-tab">
+        <div class="dash-tab-header">
+          <h2>My Listings</h2>
+          <a href="post-ad.html" class="btn-primary"><i class="fas fa-plus"></i> Post New Ad</a>
+        </div>
+        <div class="cars-grid" id="myListings">
+          <div class="loading-spinner"><i class="fas fa-spinner fa-spin"></i></div>
+        </div>
+      </div>
+
+      <!-- Favorites Tab -->
+      <div id="tab-favorites" class="dash-tab hidden">
+        <div class="dash-tab-header">
+          <h2>Saved Cars</h2>
+        </div>
+        <div class="cars-grid" id="myFavorites">
+          <div class="loading-spinner"><i class="fas fa-spinner fa-spin"></i></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
